@@ -1,156 +1,143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <title>Accueil — Recherche + Google Tasks</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <title>IntuitiveSearch - Extension</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      text-align: center;
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding-top: 40px;
-      font: 16px/1.5 system-ui, sans-serif;
-      background: linear-gradient(to bottom, #000, #fff);
-      color: #111;
+      padding: 0;
     }
-    .wrap { width: 100%; max-width: 720px; padding: 24px; }
-    header { text-align: center; margin-bottom: 10px; }
-    h1 { font-size: 2.4rem; margin: 0 0 8px; }
-    p.sub { margin: 0; color: #555; }
-    .card { background: rgba(0,0,0,0.06); border-radius: 14px; padding: 16px; }
-    form { display: flex; gap: 10px; margin-bottom: 12px; }
-    input, select {
-      flex: 1;
-      border: 1px solid #999;
-      border-radius: 8px;
-      background: #e0e0e0;
-      color: #000;
-      padding: 8px;
+    header {
+      background: #444444; /* bande grise */
+      color: white;
+      padding: 20px;
     }
-    button {
-      border: none;
-      background: #444;
-      color: #fff;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover { background: #666; }
-    .chip {
-      display: inline-block;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: rgba(0,0,0,0.1);
-      color: #000;
-      text-decoration: none;
-      margin: 4px;
-    }
-    .chip:hover { background: rgba(0,0,0,0.2); }
-    footer { margin-top: 24px; text-align: center; font-size: .9rem; color: #444; }
-
-    /* Infos bas droite */
-    .weather-box, .date-box {
-      position: fixed; right: 20px;
-      background: rgba(255,255,255,0.8);
-      color: #000; padding: 10px 14px; border-radius: 10px;
-      font-size: 0.9rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    }
-    .weather-box { bottom: 80px; }
-    .date-box { bottom: 20px; }
-
-    /* Bloc Google Tasks + Agenda bas gauche */
-    .tasks-box {
-      position: fixed; left: 20px; bottom: 70px;
-      background: rgba(255,255,255,0.8);
-      border: 1px solid #aaa;
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 20px;
       border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
-    .tasks-box a {
-      display: inline-block;
-      background: #ccc;
-      color: #000;
-      padding: 6px 10px;
+    img.screenshot {
+      max-width: 100%;
       border-radius: 8px;
+      margin: 20px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #444444;
+      color: white;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.85rem;
+      border-radius: 6px;
+      font-weight: bold;
     }
-    .tasks-box a:hover { background: #444; color: #fff; }
-
-    .agenda-box {
-      position: fixed; left: 20px; bottom: 20px;
-      background: rgba(255,255,255,0.8);
-      color: #000; padding: 8px 12px; border-radius: 10px;
-      font-size: 0.85rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    .btn:hover {
+      background: #666666;
     }
-    .agenda-box a { color: #000; text-decoration: none; }
-    .agenda-box a:hover { text-decoration: underline; }
+    .note {
+      margin-top: 24px;
+      font-size: 16px;
+      color: #555;
+      text-align: left;
+      line-height: 1.6;
+    }
+    .tutorial {
+      margin-top: 40px;
+      text-align: left;
+      font-size: 16px;
+      color: #333;
+      line-height: 1.8;
+    }
+    .tutorial h2 {
+      color: #444444;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tutorial h2 img {
+      width: 28px;
+      height: 28px;
+    }
+    .tutorial ol {
+      padding-left: 20px;
+    }
+    .tutorial li {
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- Barre d'URL -->
-    <form id="url-bar">
-      <input id="url-input" type="url" placeholder="Tape une adresse web (ex: https://...)" />
-      <button type="submit">Aller</button>
-    </form>
+  <header>
+    <h1>IntuitiveSearch</h1>
+  </header>
 
-    <header>
-      <h1 id="clock">--:--:--</h1>
-      <p class="sub">Choisis ton moteur de recherche.</p>
-    </header>
+  <div class="container">
+    <p><strong>IntuitiveSearch est une page d'accueil destinée à rendre votre navigateur plus ergonomique.</strong></p>
+    
+    <!-- Nouvelle capture d'écran -->
+    <img class="screenshot" src="screenshot.png" alt="Nouvelle capture d’écran de l’extension IntuitiveSearch">
 
-    <div class="card">
-      <form id="search-engine">
-        <select id="engine">
-          <option value="duckduckgo">DuckDuckGo</option>
-          <option value="google">Google</option>
-          <option value="brave">Brave Search</option>
-        </select>
-        <input id="q-engine" type="search" placeholder="Tape ta recherche…" autofocus>
-        <button type="submit">Rechercher</button>
-      </form>
+    <!-- Lien de téléchargement -->
+    <p>
+      <a class="btn" href="IntuitiveSearch.zip" download>
+        📥 Télécharger l’extension (ZIP)
+      </a>
+    </p>
 
-      <form id="search-perplexity">
-        <input id="q-perplexity" type="search" placeholder="Poser une question à Perplexity…" />
-        <button type="submit">Perplexity</button>
-      </form>
-
-      <div>
-        <a class="chip" href="https://outlook.live.com" target="_blank">Outlook</a>
-        <a class="chip" href="https://copilot.microsoft.com" target="_blank">Copilot</a>
-        <a class="chip" href="https://chat.openai.com" target="_blank">ChatGPT</a>
-        <a class="chip" href="https://youtube.com" target="_blank">YouTube</a>
-        <a class="chip" href="https://gemini.google.com" target="_blank">Gemini</a>
-        <a class="chip" href="https://x.com/i/grok" target="_blank">Grok</a>
-        <a class="chip" href="https://mail.google.com" target="_blank">Gmail</a>
-      </div>
+    <!-- Description détaillée -->
+    <div class="note">
+      <p>
+        IntuitiveSearch propose actuellement trois moteurs de recherche : DuckDuckGo, Google, ainsi que BraveSearch.
+        Il est également doté d'une barre de recherche secondaire permettant d'utiliser l'IA Perplexity, reconnue pour son objectivité en matière de recherche.
+      </p>
+      <p>
+        L'extension contient également des informations sur l'heure,  la date, ainsi que des fonctions comme Google Tasks et Google Agenda.
+        Enfin, elle est équipée de liens cliquables utiles tels que Outlook, Gmail, ChatGPT, et bien d'autres puis d'un onglet favori et un sélecteur de thème.
+      </p>
     </div>
 
-    <footer>
-      Un navigateur créé pour votre bonheur
-    </footer>
+    <!-- Tutoriels d'installation -->
+    <div class="tutorial">
+      <h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/Brave_logo.svg" alt="Brave Logo">
+        Tutoriel d’installation sur Brave
+      </h2>
+      <ol>
+        <li><strong>Télécharger :</strong> Cliquez sur le bouton ci-dessus pour télécharger le fichier <code>IntuitiveSearch.zip</code>.</li>
+        <li><strong>Extraire :</strong> Décompressez le fichier ZIP sur votre ordinateur.</li>
+        <li><strong>Ouvrir Brave :</strong> Menu → Extensions → Gérer les extensions.</li>
+        <li><strong>Activer le mode développeur :</strong> Activez l’option en haut à droite.</li>
+        <li><strong>Charger l’extension :</strong> Cliquez sur <em>Charger l’extension non empaquetée</em> et sélectionnez le dossier extrait.</li>
+        <li><strong>Profiter :</strong> L’icône apparaît en haut à droite.</li>
+      </ol>
+    </div>
+
+    <div class="tutorial">
+      <h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Google_Chrome_icon_(February_2022).svg" alt="Chrome Logo">
+        Tutoriel d’installation sur Chrome
+      </h2>
+      <ol>
+        <li><strong>Télécharger :</strong> Cliquez sur le bouton ci-dessus pour obtenir <code>IntuitiveSearch.zip</code>.</li>
+        <li><strong>Extraire :</strong> Décompressez le fichier ZIP.</li>
+        <li><strong>Ouvrir Chrome :</strong> Menu → Plus d’outils → Extensions.</li>
+        <li><strong>Activer le mode développeur :</strong> En haut à droite de la page Extensions.</li>
+        <li><strong>Charger l’extension :</strong> Cliquez sur <em>Charger l’extension non empaquetée</em> et sélectionnez le dossier extrait.</li>
+        <li><strong>Utiliser :</strong> L’icône IntuitiveSearch est disponible dans la barre d’outils.</li>
+      </ol>
+    </div>
   </div>
-
-  <!-- Infos bas droite -->
-  <div id="weather" class="weather-box">Rouen : 8 °C, partiellement ensoleillé</div>
-  <div id="dateBox" class="date-box"></div>
-
-  <!-- Google Tasks au-dessus de l'agenda -->
-  <div class="tasks-box">
-    <a href="https://tasks.google.com/" target="_blank">✅ Google Tasks</a>
-  </div>
-
-  <!-- Agenda bas gauche -->
-  <div class="agenda-box"><a href="https://calendar.google.com" target="_blank">📅 Google Agenda</a></div>
-
-  <!-- Script externe -->
-  <script src="script.js"></script>
 </body>
 </html>
